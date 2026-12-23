@@ -1,15 +1,20 @@
-import { Plus } from "lucide-react";
+import { Plus, LayoutDashboard } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UserAvatar } from "@/components/shared";
 import { S } from "@/components/student/shared";
+import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/hooks/useLanguage";
 import { LANGUAGES } from "@/lib/i18n";
 
 export function ProfileTab({ profile, sessionsCount, loopsCount, onUploadPhoto, onSignOut }) {
   const { t } = useTranslation();
+  const { role, setViewAs } = useAuth();
+  const navigate = useNavigate();
   const { language, setLanguage } = useLanguage();
+  const isStaff = role === "professor" || role === "admin";
 
   return (
     <div>
@@ -44,7 +49,18 @@ export function ProfileTab({ profile, sessionsCount, loopsCount, onUploadPhoto, 
 
         <LanguageSelector language={language} setLanguage={setLanguage} t={t} />
 
-        <button onClick={onSignOut} className="mt-8" style={{ width: "100%", padding: 14, background: "transparent", color: "var(--red)", border: "1px solid var(--red)", borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
+        {isStaff && (
+          <button
+            onClick={() => { setViewAs(null); navigate(role === "admin" ? "/admin/dashboard" : "/prof/dashboard"); }}
+            className="mt-6"
+            style={{ width: "100%", padding: 14, background: "var(--blue2)", color: "var(--text)", border: "none", borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}
+          >
+            <LayoutDashboard size={16} />
+            {t("common.backToPanel")}
+          </button>
+        )}
+
+        <button onClick={onSignOut} className="mt-4" style={{ width: "100%", padding: 14, background: "transparent", color: "var(--red)", border: "1px solid var(--red)", borderRadius: 12, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
           {t("profileTab.logoutApp")}
         </button>
 

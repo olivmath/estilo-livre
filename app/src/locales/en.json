@@ -37,16 +37,16 @@
     "noResults": "No results",
     "error": "Error",
     "success": "Success",
-    "resume": "Resume"
+    "resume": "Resume",
+    "switchToStudent": "Switch to student",
+    "backToPanel": "Back to panel"
   },
-
   "roles": {
     "admin": "Administrator",
     "professor": "Coach",
     "aluno": "Student",
     "pendente": "Pending"
   },
-
   "auth": {
     "accessDenied": "Access denied",
     "notRegistered": "Your account is not registered at the gym. Contact the administrator.",
@@ -59,7 +59,6 @@
     "emailNotRegistered": "Your email is not registered at the gym.",
     "verifyError": "Could not verify your access. Try again."
   },
-
   "hello": {
     "welcome": "Welcome,",
     "accessThe": "Access the {{desc}}.",
@@ -70,7 +69,6 @@
     "profDesc": "coach area",
     "studentDesc": "workout app"
   },
-
   "pending": {
     "title": "Access Pending",
     "message": "Your account is waiting for gym approval. Once the coach grants access, you'll be able to log in.",
@@ -80,14 +78,12 @@
     "redeem": "Join",
     "invalidCode": "Invalid code"
   },
-
   "nav": {
     "home": "Home",
     "workouts": "Workouts",
     "history": "History",
     "profile": "Profile"
   },
-
   "home": {
     "greeting": "Good workout, {{name}}",
     "academyName": "GYM ESTILO LIVRE",
@@ -99,26 +95,22 @@
     "progressMsg": "{{pct}}% completed — stay in the loop!",
     "enterLoop": "Get in the loop!"
   },
-
   "draft": {
     "closeBanner": "Close banner",
     "resetTitle": "Reset workout?",
     "resetMsg": "This will delete {{n}} completed exercises and start over.",
     "reset": "Reset"
   },
-
   "workoutsTab": {
     "title": "My Workouts",
     "workoutLabel": "Workout {{label}} — {{name}}",
     "exerciseCount": "{{n}} exercises"
   },
-
   "historyTab": {
     "title": "Workout History",
     "avgDiff": "avg. diff",
     "empty": "No workouts done yet. Your saved workouts will appear here!"
   },
-
   "profileTab": {
     "title": "My Profile",
     "specialAthlete": "Special Student",
@@ -130,13 +122,11 @@
     "languageEn": "English",
     "languageEs": "Español"
   },
-
   "workoutDetail": {
     "workoutLabel": "Workout {{label}}",
     "reps": "reps",
     "startWorkout": "Start Workout"
   },
-
   "sessionReport": {
     "title": "WORKOUT COMPLETED",
     "duration": "Duration",
@@ -145,22 +135,18 @@
     "setsXReps": "sets x reps",
     "updateError": "Error updating workout. Try again."
   },
-
   "sessionEdit": {
     "title": "EDIT WORKOUT",
     "rpe": "RPE"
   },
-
   "editWeight": {
     "title": "Adjust Weight",
     "description": "Set the default weight for:",
     "saveError": "Error saving weight."
   },
-
   "suggestions": {
     "title": "Progression Suggestions"
   },
-
   "trend": {
     "title": "Workout intensity",
     "details": "details",
@@ -172,7 +158,6 @@
     "progression": "Progression (<=6)",
     "increaseWeight": "Increase weight"
   },
-
   "rpeTutorial": {
     "title": "Understanding the chart",
     "whatIsRpe": "What is RPE?",
@@ -193,7 +178,6 @@
     "previous": "Previous",
     "nextStep": "Next"
   },
-
   "activeWorkout": {
     "completeSet": "Complete Set",
     "transition": "Transition",
@@ -203,16 +187,26 @@
     "setProgress": "Set {{current}}/{{total}}",
     "seeExercise": "See exercise"
   },
-
   "rpe": {
     "howWasIt": "How was it?",
     "allSetsCompleted": "all sets completed",
     "easy": "Easy",
     "medium": "Medium",
     "max": "Max",
-    "labels": ["Didn't even feel it", "Could do this all day", "Very easy", "Could do a lot more", "Could do more", "Challenging, but controlled", "Felt the weight, finished well", "Hard, almost at my limit", "At my limit", "Almost couldn't finish", "Couldn't do any more"]
+    "labels": [
+      "Didn't even feel it",
+      "Could do this all day",
+      "Very easy",
+      "Could do a lot more",
+      "Could do more",
+      "Challenging, but controlled",
+      "Felt the weight, finished well",
+      "Hard, almost at my limit",
+      "At my limit",
+      "Almost couldn't finish",
+      "Couldn't do any more"
+    ]
   },
-
   "summary": {
     "title": "Workout Complete!",
     "time": "Time",
@@ -221,7 +215,6 @@
     "discard": "Discard",
     "saveAndExit": "Save & Exit"
   },
-
   "exit": {
     "title": "Leave workout?",
     "message": "Your progress will be saved to continue later.",
@@ -229,21 +222,17 @@
     "continueLater": "Continue later",
     "exitWithoutSaving": "Exit without saving"
   },
-
   "setsReps": {
     "title": "Sets & Reps"
   },
-
   "switchWorkout": {
     "title": "Switch workout",
     "message": "Your current progress will be saved to continue later.",
     "current": "current"
   },
-
   "exerciseDrawer": {
     "title": "Exercises"
   },
-
   "video": {
     "comingSoon": "Video coming soon",
     "tips": "Execution tips",
@@ -251,14 +240,12 @@
     "tip2": "Control the descent (eccentric phase) — don't let the weight drop",
     "tip3": "Breathe: inhale on the way down, exhale on effort"
   },
-
   "hooks": {
     "photoUpdated": "Photo updated successfully!",
     "photoError": "Error updating profile photo.",
     "saveWorkoutError": "Error saving workout. Try again.",
     "noExercises": "This workout has no exercises registered."
   },
-
   "dashboard": {
     "navDashboard": "Dashboard",
     "navStudents": "Students",
@@ -267,7 +254,6 @@
     "navRanking": "Ranking",
     "navAccounts": "Accounts"
   },
-
   "dashboardPage": {
     "title": "Dashboard",
     "totalStudents": "Total Students",
@@ -286,7 +272,6 @@
     "daysAgo": "{{n}} days ago",
     "workout": "Workout"
   },
-
   "alunosPage": {
     "title": "Students",
     "newStudent": "New Student",
@@ -345,7 +330,6 @@
     "color": "Color",
     "exercises": "Exercises"
   },
-
   "exerciciosPage": {
     "title": "Exercises",
     "new": "New",
@@ -360,7 +344,6 @@
     "noExercises": "No exercises registered",
     "confirmDelete": "Delete exercise?"
   },
-
   "treinosPage": {
     "title": "Workouts",
     "new": "New",
@@ -384,7 +367,6 @@
     "exercises": "Exercises",
     "autoAssign": "Auto-assign to new students"
   },
-
   "rankingPage": {
     "title": "Ranking",
     "frequency": "Frequency",
@@ -392,7 +374,6 @@
     "improvement": "Improvement",
     "noData": "Not enough data for this ranking"
   },
-
   "inviteCode": {
     "myCode": "My invite code",
     "noCode": "No code generated",
@@ -400,7 +381,6 @@
     "copied": "Copied",
     "generate": "New code"
   },
-
   "contasPage": {
     "title": "Accounts",
     "newAccount": "New Account",
@@ -416,6 +396,16 @@
     "noAccounts": "No accounts found",
     "you": "You",
     "pendingLabel": "Pending",
-    "confirmDelete": "Remove this account?"
+    "confirmDelete": "Remove this account?",
+    "promoted": "{{name}} was promoted to {{role}}",
+    "created": "Account created successfully",
+    "professorStudents": "Students of {{name}}",
+    "noLinkedStudents": "No linked students",
+    "studentCount": "{{n}} student(s)"
+  },
+  "rolePicker": {
+    "subtitle": "How would you like to enter?",
+    "asStudent": "Enter as Student",
+    "asProf": "Enter as Coach"
   }
 }

@@ -19,7 +19,14 @@ exports.createAccount = onCall({ region: "us-central1" }, async (request) => {
   const existingAuth = await admin.auth().getUserByEmail(email).catch(() => null);
   if (existingAuth) {
     const snap = await db.collection("users").doc(existingAuth.uid).get();
-    if (snap.exists) throw new HttpsError("already-exists", "Usuário já cadastrado");
+    if (snap.exists) {
+      const current = snap.data();
+      if (["professor", "admin"].includes(current.role))
+        throw new HttpsError("already-exists", "Usuário já é " + current.role);
+      await snap.ref.update({ role, name: name || current.name });
+      await admin.auth().setCustomUserClaims(existingAuth.uid, { role });
+      return { ok: true, promoted: true, previousRole: current.role };
+    }
     await db.collection("users").doc(existingAuth.uid).set({
       email, name, role,
       photoURL: existingAuth.photoURL ?? "",
@@ -56,6 +63,19 @@ exports.createAccount = onCall({ region: "us-central1" }, async (request) => {
   });
 
   return { ok: true };
+});
+
+exports.getProfessorStudents = onCall({ region: "us-central1" }, async (request) => {
+  requireAdmin(request);
+  const { professorUid } = request.data;
+  if (!professorUid) throw new HttpsError("invalid-argument", "professorUid required");
+  const snap = await db.collection("users")
+    .where("role", "==", "aluno")
+    .where("professorId", "==", professorUid).get();
+  return snap.docs.map((d) => {
+    const data = d.data();
+    return { uid: d.id, name: data.name, email: data.email, photoURL: data.photoURL, active: data.active };
+  });
 });
 
 exports.deleteAccount = onCall({ region: "us-central1" }, async (request) => {

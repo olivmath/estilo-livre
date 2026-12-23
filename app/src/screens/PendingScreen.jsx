@@ -10,15 +10,21 @@ import { redeemInviteCode } from "@/services/invites";
 
 export function PendingScreen() {
   const { t } = useTranslation();
-  const { role } = useAuth();
+  const { role, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (role && role !== "pendente") navigate("/", { replace: true });
-  }, [role, navigate]);
+    if (!authLoading && role && role !== "pendente") navigate("/", { replace: true });
+  }, [role, authLoading, navigate]);
+
+  if (authLoading) return (
+    <div style={{ minHeight: "100vh", background: "var(--bg)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div className="w-10 h-10 rounded-full border-[3px] animate-spin" style={{ borderColor: "var(--bg3)", borderTopColor: "var(--acc)" }} />
+    </div>
+  );
 
   async function handleRedeem(e) {
     e.preventDefault();

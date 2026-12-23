@@ -1,11 +1,12 @@
 import { Outlet, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 import { useAuth } from "@/contexts/AuthContext";
+import { MobileProfileMenu } from "@/components/MobileProfileMenu";
+import { SidebarFooter } from "@/components/SidebarFooter";
+import { DashboardBottomNav } from "@/components/DashboardBottomNav";
 import {
   LayoutDashboard, Users, Dumbbell, ClipboardList,
-  Trophy, UserCog, LogOut,
+  Trophy, UserCog,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -90,7 +91,7 @@ export function DashboardLayout() {
           <p style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.2em", color: "var(--sub)", lineHeight: 1 }}>{t("auth.academia")}</p>
           <p style={{ fontSize: 14, fontWeight: 800, color: "var(--acc)", letterSpacing: "0.05em", lineHeight: 1.2 }}>{t("auth.estiloLivre")}</p>
         </div>
-        {avatar}
+        <MobileProfileMenu profile={profile} role={role} avatar={avatar} />
       </header>
 
       {/* Sidebar — desktop */}
@@ -119,45 +120,7 @@ export function DashboardLayout() {
           {items.map((item) => <NavItem key={item.key} item={item} />)}
         </nav>
 
-        {/* Footer */}
-        <div style={{
-          borderTop: "1px solid var(--blue)",
-          paddingTop: 16,
-          display: "flex",
-          flexDirection: "column",
-          gap: 10,
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            {avatar}
-            <div style={{ minWidth: 0 }}>
-              <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {profile?.name ?? "…"}
-              </p>
-              <p style={{ fontSize: 11, color: "var(--sub)" }}>
-                {t(`roles.${role}`) ?? role}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={() => signOut(auth)}
-            style={{
-              display: "flex", alignItems: "center", gap: 8,
-              padding: "8px 12px", borderRadius: 8,
-              background: "transparent", color: "var(--sub)",
-              border: "none", cursor: "pointer",
-              fontSize: 13, fontWeight: 500,
-              transition: "color .15s",
-            }}
-            onMouseEnter={(e) => e.currentTarget.style.color = "var(--red)"}
-            onMouseLeave={(e) => e.currentTarget.style.color = "var(--sub)"}
-          >
-            <LogOut size={15} />
-            {t("common.logout")}
-          </button>
-          <p style={{ fontSize: 10, color: "var(--sub)", opacity: 0.4, padding: "0 12px" }}>
-            v{__APP_VERSION__}
-          </p>
-        </div>
+        <SidebarFooter profile={profile} role={role} avatar={avatar} />
       </aside>
 
       {/* Main */}
@@ -167,45 +130,7 @@ export function DashboardLayout() {
         <Outlet />
       </main>
 
-      {/* Bottom nav — mobile */}
-      <nav style={{
-        position: "fixed",
-        bottom: 0, left: 0, right: 0,
-        background: "var(--bg2)",
-        borderTop: "1px solid var(--blue)",
-        justifyContent: "space-around",
-        padding: "8px 0",
-        paddingBottom: "calc(8px + env(safe-area-inset-bottom, 0px))",
-        zIndex: 40,
-      }}
-        className="flex md:hidden"
-      >
-        {items.map((item) => {
-          const to = `${base}/${item.key}`;
-          const Icon = item.icon;
-          const isActive = location.pathname === to;
-          return (
-            <NavLink
-              key={item.key}
-              to={to}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 4,
-                padding: "4px 8px",
-                color: isActive ? "var(--acc)" : "var(--sub)",
-                textDecoration: "none",
-                fontSize: 10,
-                fontWeight: isActive ? 600 : 400,
-              }}
-            >
-              <Icon size={20} />
-              <span>{t(item.labelKey)}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
+      <DashboardBottomNav items={items} base={base} />
     </div>
   );
 }

@@ -8,6 +8,7 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [firebaseUser, setFirebaseUser] = useState(undefined);
   const [notAuthorized, setNotAuthorized] = useState(false);
+  const [viewAs, setViewAs] = useState(null);
 
   useEffect(() => {
     return onAuthStateChanged(auth, (u) => {
@@ -47,6 +48,9 @@ export function AuthProvider({ children }) {
       value={{
         user: firebaseUser,
         role: profile?.role ?? null,
+        effectiveRole: viewAs ?? profile?.role ?? null,
+        viewAs,
+        setViewAs,
         profile,
         loading,
         error,

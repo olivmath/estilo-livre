@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { LoginScreen } from "@/screens/LoginScreen";
 import { PendingScreen } from "@/screens/PendingScreen";
+import { RolePickerScreen } from "@/screens/RolePickerScreen";
 import { StudentApp } from "@/screens/StudentApp";
 import { DashboardLayout } from "@/layouts/DashboardLayout";
 import { DashboardPage } from "@/pages/DashboardPage";
@@ -27,7 +28,7 @@ function Spinner() {
 
 
 function RoleGate() {
-  const { user, role, loading, error } = useAuth();
+  const { user, role, effectiveRole, viewAs, loading, error } = useAuth();
 
   if (loading) return <Spinner />;
   if (!user) return <LoginScreen />;
@@ -35,16 +36,19 @@ function RoleGate() {
   if (!role || role === "pendente") return <Navigate to="/pending" replace />;
 
   if (role === "aluno") return <Navigate to="/student" replace />;
-  if (role === "professor") return <Navigate to="/prof/dashboard" replace />;
-  if (role === "admin") return <Navigate to="/admin/dashboard" replace />;
+  if ((role === "professor" || role === "admin") && viewAs === null)
+    return <RolePickerScreen />;
 
-  return <Navigate to="/pending" replace />;
+  if (effectiveRole === "aluno") return <Navigate to="/student" replace />;
+  const base = role === "admin" ? "/admin" : "/prof";
+  return <Navigate to={`${base}/dashboard`} replace />;
 }
 
 function ProtectedRoute({ roles, children }) {
-  const { user, role, loading } = useAuth();
+  const { user, role, effectiveRole, loading } = useAuth();
   if (loading) return <Spinner />;
-  if (!user || !roles.includes(role)) return <Navigate to="/" replace />;
+  if (!user) return <Navigate to="/" replace />;
+  if (!roles.includes(effectiveRole) && !roles.includes(role)) return <Navigate to="/" replace />;
   return children;
 }
 
@@ -57,7 +61,7 @@ export default function App() {
         <Route
           path="/student"
           element={
-            <ProtectedRoute roles={["aluno"]}>
+            <ProtectedRoute roles={["aluno", "professor", "admin"]}>
               <StudentApp />
             </ProtectedRoute>
           }
